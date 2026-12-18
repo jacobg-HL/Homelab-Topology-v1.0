@@ -1,0 +1,40 @@
+# lnx01 (10.X.30.10): Linux services stack
+# Usage:  docker compose up -d
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "9443:9443"            # https://lnx01.lab.internal:9443
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"            # http://lnx01.lab.internal:3001
+    volumes:
+      - uptime_kuma_data:/app/data
+
+  syslog:
+    image: lscr.io/linuxserver/syslog-ng:latest
+    container_name: syslog
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+    ports:
+      - "514:5514/udp"         # Cisco / OPNsense / Windows send logs here
+      - "601:6601/tcp"
+    volumes:
+      - ./syslog/config:/config
+      - ./syslog/logs:/var/log
+
+volumes:
+  portainer_data:
+  uptime_kuma_data:

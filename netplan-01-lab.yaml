@@ -1,0 +1,17 @@
+# /etc/netplan/01-lab.yaml: lnx01 (VLAN 30, tagged by Proxmox so the VM sees untagged traffic)
+# Apply:  sudo chmod 600 /etc/netplan/01-lab.yaml && sudo netplan try
+# For jellyfin01 use 10.X.40.10/24 via 10.X.40.1
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens18:
+      dhcp4: false
+      addresses:
+        - 10.X.30.10/24
+      routes:
+        - to: default
+          via: 10.X.30.1
+      nameservers:
+        addresses: [10.X.20.10]
+        search: [lab.internal]

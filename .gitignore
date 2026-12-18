@@ -1,0 +1,30 @@
+# ---- Secrets: never commit ----
+*.key
+*.pem
+*.pfx
+*.p12
+wg-lab.conf
+*wg*.conf
+!*.conf.example
+.env
+*.env
+secrets/
+
+# OPNsense full backups contain password hashes + private keys
+config*.xml
+opnsense-backup*
+
+# Cisco running-config exports with real secrets
+*-running.cfg
+*-backup.cfg
+
+# ---- Runtime data ----
+configs/linux/syslog/
+configs/jellyfin/config/
+configs/jellyfin/cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

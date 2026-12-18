@@ -1,0 +1,14 @@
+# WireGuard client config template: Remote Laptop
+# Copy to wg-lab.conf, fill in the placeholders, and NEVER commit the real file.
+
+[Interface]
+PrivateKey = <LAPTOP_PRIVATE_KEY>
+Address    = 10.Y.0.2/32
+DNS        = 10.X.20.10, lab.internal
+
+[Peer]
+PublicKey           = <OPNSENSE_WG_PUBLIC_KEY>
+Endpoint            = <YOUR_PUBLIC_IP_OR_DDNS>:51820
+# Split tunnel: only lab traffic goes through the VPN
+AllowedIPs          = 10.Y.0.0/24, 10.X.10.0/24, 10.X.20.0/24, 10.X.30.0/24, 10.X.40.0/24
+PersistentKeepalive = 25
